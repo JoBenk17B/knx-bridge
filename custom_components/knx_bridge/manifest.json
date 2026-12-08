@@ -1,0 +1,18 @@
+{
+  "domain": "knx_bridge",
+  "name": "KNX Bridge",
+  "codeowners": [
+    "@JoBenk17B"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "knx"
+  ],
+  "documentation": "https://github.com/JoBenk17B/knx-bridge",
+  "integration_type": "service",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/JoBenk17B/knx-bridge/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "1.0.0"
+}

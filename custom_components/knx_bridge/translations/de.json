@@ -1,0 +1,121 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "KNX Bridge",
+        "description": "Legt die KNX Bridge an. Danach fügst du unter „Zuordnung hinzufügen“ beliebig viele Zuordnungen hinzu: jeweils ein oder mehrere Geräte mit ihren KNX-Gruppenadressen."
+      }
+    },
+    "abort": {
+      "already_configured": "KNX Bridge ist bereits eingerichtet.",
+      "single_instance_allowed": "KNX Bridge ist bereits eingerichtet."
+    }
+  },
+  "config_subentries": {
+    "binding": {
+      "entry_type": "KNX-Zuordnung",
+      "initiate_flow": {
+        "user": "Zuordnung hinzufügen",
+        "reconfigure": "Zuordnung bearbeiten"
+      },
+      "step": {
+        "listen": {
+          "title": "Geräte wählen",
+          "description": "Welche Geräte soll diese Zuordnung über KNX steuern? Du kannst mehrere wählen, z. B. alle Lichter im Erdgeschoss oder zwei Schlösser. Die Art (Licht, Rollladen, Schloss …) wird automatisch erkannt. Im nächsten Schritt trägst du die Gruppenadressen ein.",
+          "data": {
+            "name": "Name (optional)",
+            "entity_ids": "Geräte"
+          },
+          "data_description": {
+            "name": "Für die Übersicht, z. B. „Erdgeschoss Licht“ oder „Alle Türen“. Leer = Namen der Geräte.",
+            "entity_ids": "Eine oder mehrere Entitäten gleicher Art. Lichter und Schalter lassen sich mischen (dann nur Ein/Aus)."
+          }
+        },
+        "listen_addresses": {
+          "title": "Auf KNX hören",
+          "description": "Gruppenadressen für **{entity}** im Format Hauptgruppe/Mittelgruppe/Untergruppe, z. B. **1/2/3**.\n\n**Eingang:** Darauf hört das Gerät. Mehrere Adressen mit Komma trennen.\n**Rückmeldung (optional):** Hierhin wird der aktuelle Zustand zurückgesendet, z. B. für die LED im Taster.\n\nLeere Felder werden ignoriert.\n\n**Mehrere Geräte:** Alle werden gemeinsam geschaltet. Unter „Rückmeldung von“ wählst du, welches Gerät oder welcher Helfer den Zustand an KNX zurückmeldet. Noch keinen Helfer? [Helfer erstellen](/config/helpers)",
+          "data": {
+            "status_source": "Rückmeldung von",
+            "status_helper": "Helfer für die Rückmeldung",
+            "switch_address": "Schalten – Eingang",
+            "switch_mode": "Verhalten beim Empfang",
+            "switch_state_address": "Schalten – Rückmeldung",
+            "invert": "Invertieren",
+            "brightness_address": "Helligkeit – Eingang",
+            "brightness_state_address": "Helligkeit – Rückmeldung",
+            "dim_address": "Relativ dimmen – Eingang",
+            "updown_address": "Auf/Ab – Eingang",
+            "stop_address": "Stopp/Schritt – Eingang",
+            "position_address": "Position – Eingang",
+            "position_state_address": "Position – Rückmeldung",
+            "tilt_address": "Lamelle – Eingang",
+            "tilt_state_address": "Lamelle – Rückmeldung",
+            "knx_position_convention": "KNX-Konvention (0 % = offen, 100 % = zu)",
+            "lock_address": "Verriegeln – Eingang",
+            "lock_state_address": "Verriegeln – Rückmeldung",
+            "setpoint_address": "Solltemperatur – Eingang",
+            "setpoint_state_address": "Solltemperatur – Rückmeldung",
+            "temperature_state_address": "Ist-Temperatur – Rückmeldung",
+            "trigger_address": "Auslösen – Eingang",
+            "trigger_on": "Auslösen bei",
+            "scene_number": "KNX-Szenennummer (optional)"
+          },
+          "data_description": {
+            "status_source": "Welches Gerät meldet den Zustand an KNX zurück? Alternativ einen Helfer wählen, z. B. eine Gruppe („an, solange eins an ist“) oder einen Template-Helfer.",
+            "status_helper": "Nur bei „Helfer“: z. B. eine Gruppe oder ein Template-Helfer. Kein passender dabei? [Helfer erstellen](/config/helpers) (öffnet die Helfer-Verwaltung), danach diese Zuordnung erneut öffnen.",
+            "switch_address": "DPT 1.001 – Adresse(n), auf die der Taster sendet. Beispiel: 1/2/3 – mehrere mit Komma: 1/2/3, 1/2/10",
+            "switch_mode": "„Umschalten“ funktioniert mit jedem Taster: Meldet die Rückmeldung „an“, wird alles ausgeschaltet, sonst alles eingeschaltet. „Wert übernehmen“ für Wippen mit getrenntem Ein/Aus oder Taster mit Statusrückmeldung.",
+            "switch_state_address": "DPT 1.001 – hierhin wird der aktuelle Zustand gesendet (z. B. für die Taster-LED). Beispiel: 1/2/4",
+            "invert": "Ein/Aus bzw. Verriegelt/Entriegelt umdrehen (gilt für Eingang im Modus „Wert übernehmen“ und für den Status)",
+            "brightness_address": "DPT 5.001 – absoluter Helligkeitswert (0 % = aus). Beispiel: 1/2/5",
+            "brightness_state_address": "DPT 5.001 – aktuelle Helligkeit. Beispiel: 1/2/6",
+            "dim_address": "DPT 3.007 – langes Drücken am Taster (heller/dunkler/Stopp). Beispiel: 1/2/7",
+            "updown_address": "DPT 1.008 – 0 = auf, 1 = ab. Beispiel: 2/1/0",
+            "stop_address": "DPT 1.007 / 1.010 – kurzer Tastendruck: stoppt eine Fahrt. Steht der Behang, wird die Lamelle einen Schritt verstellt (0 = auf, 1 = zu), sofern vorhanden. Beispiel: 2/1/1",
+            "position_address": "DPT 5.001 – Position anfahren. Beispiel: 2/1/2",
+            "position_state_address": "DPT 5.001 – aktuelle Position. Bei Rollläden ohne Positionsangabe nur offen/zu. Beispiel: 2/1/3",
+            "tilt_address": "DPT 5.001 – Lamellenstellung anfahren. Beispiel: 2/1/4",
+            "tilt_state_address": "DPT 5.001 – aktuelle Lamellenstellung. Beispiel: 2/1/5",
+            "knx_position_convention": "Home Assistant zählt 100 = offen, KNX üblicherweise 0 % = offen. Aktiviert lassen, wenn deine KNX-Geräte das so handhaben.",
+            "lock_address": "DPT 1.001 – 1 = verriegeln, 0 = entriegeln. Beispiel: 4/0/1",
+            "lock_state_address": "DPT 1.001 – 1 = verriegelt. Beispiel: 4/0/2",
+            "setpoint_address": "DPT 9.001 – neue Solltemperatur in °C. Beispiel: 3/1/0",
+            "setpoint_state_address": "DPT 9.001 – aktuelle Solltemperatur. Beispiel: 3/1/1",
+            "temperature_state_address": "DPT 9.001 – gemessene Raumtemperatur. Beispiel: 3/1/2",
+            "trigger_address": "DPT 1.001 – startet die Szene, das Skript bzw. drückt die Taste. Bei KNX-Szenen DPT 17.001/18.001 (siehe Szenennummer). Beispiel: 5/0/1",
+            "scene_number": "Nur für KNX-Szenen (DPT 17.001/18.001): Die Szene wird ausgelöst, wenn diese Nummer (1–64, wie in der ETS) auf der Eingangs-Adresse ankommt. „Auslösen bei“ gilt dann nicht. Speicher-Telegramme werden ignoriert. Leer = normales Ein/Aus-Telegramm."
+          }
+        }
+      },
+      "error": {
+        "invalid_ga": "Ungültige Gruppenadresse. Format: Hauptgruppe/Mittelgruppe/Untergruppe, z. B. 1/2/3 (0–31 / 0–7 / 0–255). Mehrere mit Komma trennen.",
+        "invalid_single_ga": "Bitte genau eine gültige Gruppenadresse angeben, z. B. 1/2/3.",
+        "no_input_address": "Bitte mindestens eine Eingangs-Adresse angeben, auf die das Gerät hören soll.",
+        "unsupported_domain": "Dieser Entitätstyp kann nicht über KNX gesteuert werden.",
+        "invalid_scene": "Bitte eine ganze Szenennummer von 1 bis 64 eingeben (oder leer lassen).",
+        "entity_required": "Bitte mindestens ein Gerät wählen.",
+        "mixed_kinds": "Diese Geräte passen nicht in eine Zuordnung. Erlaubt sind Geräte gleicher Art (nur Lichter, nur Rollläden, nur Schlösser …) oder Lichter zusammen mit Schaltern. Für andere Arten bitte eine eigene Zuordnung mit derselben Gruppenadresse anlegen.",
+        "helper_required": "Bitte einen Helfer wählen oder oben eine andere Rückmeldung einstellen.",
+        "invalid_status_source": "Bitte eine Rückmeldung aus der Liste wählen."
+      },
+      "abort": {
+        "reconfigure_successful": "Zuordnung gespeichert."
+      }
+    }
+  },
+  "selector": {
+    "switch_mode": {
+      "options": {
+        "toggle": "Umschalten – jedes Telegramm schaltet um",
+        "value": "Wert übernehmen – 1 = Ein, 0 = Aus"
+      }
+    },
+    "trigger_on": {
+      "options": {
+        "1": "Bei Wert 1",
+        "0": "Bei Wert 0",
+        "any": "Bei jedem Telegramm"
+      }
+    }
+  }
+}

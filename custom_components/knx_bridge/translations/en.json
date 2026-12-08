@@ -1,0 +1,121 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "KNX Bridge",
+        "description": "Creates the KNX Bridge. Then add any number of bindings via “Add binding”: one or more devices with their KNX group addresses each."
+      }
+    },
+    "abort": {
+      "already_configured": "KNX Bridge is already set up.",
+      "single_instance_allowed": "KNX Bridge is already set up."
+    }
+  },
+  "config_subentries": {
+    "binding": {
+      "entry_type": "KNX binding",
+      "initiate_flow": {
+        "user": "Add binding",
+        "reconfigure": "Edit binding"
+      },
+      "step": {
+        "listen": {
+          "title": "Select devices",
+          "description": "Which devices should this binding control via KNX? You can pick several, e.g. all lights on the ground floor or two locks. The type (light, cover, lock …) is detected automatically. In the next step you enter the group addresses.",
+          "data": {
+            "name": "Name (optional)",
+            "entity_ids": "Devices"
+          },
+          "data_description": {
+            "name": "For the overview, e.g. “Ground floor lights” or “All doors”. Empty = device names.",
+            "entity_ids": "One or more entities of the same type. Lights and switches can be mixed (on/off only)."
+          }
+        },
+        "listen_addresses": {
+          "title": "Listen to KNX",
+          "description": "Group addresses for **{entity}** in the format main/middle/sub, e.g. **1/2/3**.\n\n**Input:** the device listens to these. Separate several with commas.\n**Feedback (optional):** the current state is sent back here, e.g. for the button LED.\n\nEmpty fields are ignored.\n\n**Several devices:** All are switched together. Under “Status from” you choose which device or helper reports the state back to KNX. No helper yet? [Create helper](/config/helpers)",
+          "data": {
+            "status_source": "Status from",
+            "status_helper": "Helper for the status",
+            "switch_address": "Switch – input",
+            "switch_mode": "Behaviour on receive",
+            "switch_state_address": "Switch – feedback",
+            "invert": "Invert",
+            "brightness_address": "Brightness – input",
+            "brightness_state_address": "Brightness – feedback",
+            "dim_address": "Relative dimming – input",
+            "updown_address": "Up/down – input",
+            "stop_address": "Stop/step – input",
+            "position_address": "Position – input",
+            "position_state_address": "Position – feedback",
+            "tilt_address": "Slat – input",
+            "tilt_state_address": "Slat – feedback",
+            "knx_position_convention": "KNX convention (0 % = open, 100 % = closed)",
+            "lock_address": "Lock – input",
+            "lock_state_address": "Lock – feedback",
+            "setpoint_address": "Target temperature – input",
+            "setpoint_state_address": "Target temperature – feedback",
+            "temperature_state_address": "Current temperature – feedback",
+            "trigger_address": "Trigger – input",
+            "trigger_on": "Trigger on",
+            "scene_number": "KNX scene number (optional)"
+          },
+          "data_description": {
+            "status_source": "Which device reports its state back to KNX? Or choose a helper, e.g. a group (“on while one is on”) or a template helper.",
+            "status_helper": "Only with “Helper”: e.g. a group or template helper. None suitable? [Create helper](/config/helpers) (opens the helper settings), then open this binding again.",
+            "switch_address": "DPT 1.001 – address(es) the push button sends to. Example: 1/2/3 – several separated by commas: 1/2/3, 1/2/10",
+            "switch_mode": "“Toggle” works with any button: if the status source reports “on”, everything is switched off, otherwise everything on. “Use value” for rockers with separate on/off or buttons with status feedback.",
+            "switch_state_address": "DPT 1.001 – the current state is sent here (e.g. for the button LED). Example: 1/2/4",
+            "invert": "Invert on/off or locked/unlocked (applies to the input in “Use value” mode and to the state)",
+            "brightness_address": "DPT 5.001 – absolute brightness (0 % = off). Example: 1/2/5",
+            "brightness_state_address": "DPT 5.001 – current brightness. Example: 1/2/6",
+            "dim_address": "DPT 3.007 – long press on the button (brighter/darker/stop). Example: 1/2/7",
+            "updown_address": "DPT 1.008 – 0 = up, 1 = down. Example: 2/1/0",
+            "stop_address": "DPT 1.007 / 1.010 – short press: stops a moving cover. If it is not moving, the slats move one step (0 = open, 1 = close), if available. Example: 2/1/1",
+            "position_address": "DPT 5.001 – move to position. Example: 2/1/2",
+            "position_state_address": "DPT 5.001 – current position. Covers without position: open/closed only. Example: 2/1/3",
+            "tilt_address": "DPT 5.001 – move slats. Example: 2/1/4",
+            "tilt_state_address": "DPT 5.001 – current slat position. Example: 2/1/5",
+            "knx_position_convention": "Home Assistant uses 100 = open, KNX usually 0 % = open. Keep enabled if your KNX devices work that way.",
+            "lock_address": "DPT 1.001 – 1 = lock, 0 = unlock. Example: 4/0/1",
+            "lock_state_address": "DPT 1.001 – 1 = locked. Example: 4/0/2",
+            "setpoint_address": "DPT 9.001 – new target temperature in °C. Example: 3/1/0",
+            "setpoint_state_address": "DPT 9.001 – current target temperature. Example: 3/1/1",
+            "temperature_state_address": "DPT 9.001 – measured room temperature. Example: 3/1/2",
+            "trigger_address": "DPT 1.001 – activates the scene/script or presses the button. For KNX scenes DPT 17.001/18.001 (see scene number). Example: 5/0/1",
+            "scene_number": "Only for KNX scenes (DPT 17.001/18.001): activates when this number (1–64, as in ETS) arrives on the input address. “Trigger on” is not used then. Store/learn telegrams are ignored. Empty = plain on/off telegram."
+          }
+        }
+      },
+      "error": {
+        "invalid_ga": "Invalid group address. Format: main/middle/sub, e.g. 1/2/3 (0–31 / 0–7 / 0–255). Separate several with commas.",
+        "invalid_single_ga": "Please enter exactly one valid group address, e.g. 1/2/3.",
+        "no_input_address": "Please enter at least one input address the device should listen to.",
+        "unsupported_domain": "This entity type cannot be controlled via KNX.",
+        "invalid_scene": "Please enter a whole scene number from 1 to 64 (or leave empty).",
+        "entity_required": "Please select at least one device.",
+        "mixed_kinds": "These devices do not fit into one binding. Allowed are devices of the same type (only lights, only covers, only locks …) or lights together with switches. For other types create a separate binding with the same group address.",
+        "helper_required": "Please select a helper or choose a different status source above.",
+        "invalid_status_source": "Please choose a status source from the list."
+      },
+      "abort": {
+        "reconfigure_successful": "Binding saved."
+      }
+    }
+  },
+  "selector": {
+    "switch_mode": {
+      "options": {
+        "toggle": "Toggle – every telegram toggles",
+        "value": "Use value – 1 = on, 0 = off"
+      }
+    },
+    "trigger_on": {
+      "options": {
+        "1": "On value 1",
+        "0": "On value 0",
+        "any": "On every telegram"
+      }
+    }
+  }
+}
